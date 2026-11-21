@@ -1,0 +1,39 @@
+# HIDDEN-PATH FINDINGS — open directories and content leaks
+# All credential values below are REDACTED. No exploitation performed.
+########################################################################################################################
+
+## A. BROWSABLE DIRECTORY INDEXES (Apache autoindex)
+
+[200]     4843  https://staging-gulms.galgotiasuniversity.org/backup/
+[200]     3561  https://staging-gulms.galgotiasuniversity.org/cache/
+[200]     1354  https://staging-gulms.galgotiasuniversity.org/media/
+[200]     5377  https://staging-gulms.galgotiasuniversity.org/report/
+[200]     4839  https://staging-mylms.galgotiasonline.com/backup/
+[200]     3148  https://staging-mylms.galgotiasonline.com/cache/
+[200]     1350  https://staging-mylms.galgotiasonline.com/media/
+[200]     5765  https://staging-mylms.galgotiasonline.com/report/
+[200]     4834  https://test.galgotiasuniversity.org/backup/
+[200]     3552  https://test.galgotiasuniversity.org/cache/
+[200]     1345  https://test.galgotiasuniversity.org/media/
+[200]     5368  https://test.galgotiasuniversity.org/report/
+
+## B. SENSITIVE CONTENT / CREDENTIAL LEAKS
+
+[200]      779  https://staging-gulms.galgotiasuniversity.org/config.php.old
+         type: PHP_SRC (re-verified with GET; transient 000 in first pass)
+         body: Moodle config with $CFG->dbtype / dbhost / dbname / dbuser / dbpass (all redacted)
+         note: plaintext MySQL credentials for the staging Moodle RDS instance — rotate immediately
+
+[200]      779  https://test.galgotiasuniversity.org/config.php.old
+         type: PHP_SRC
+         body: <?php  // Moodle configuration file  unset($CFG); global $CFG; $CFG = new stdClass();  $CFG->dbtype    = '[REDACTED]'; $CFG->dblibrary = '[REDACTED]'; $CFG->dbhost    = '[REDACTED]'; $CFG->dbname    = '[REDACTED]'; $CFG->dbu
+         note: full plaintext MySQL dbuser/dbpass for the Moodle RDS instance (host and database name also disclosed) — rotate credentials immediately
+
+## C. PHPinfo / version-disclosure pages
+
+[200]    84285  https://old.galgotiasonline.edu.in/info.php
+[200]   127933  https://thegalgotiahotels.com/info.php
+[200]     7425  https://thegalgotiahotels.com/readme.html
+[200]    84301  https://www.old.galgotiasonline.edu.in/info.php
+[200]   127949  https://www.thegalgotiahotels.com/info.php
+[200]     7425  https://www.thegalgotiahotels.com/readme.html
