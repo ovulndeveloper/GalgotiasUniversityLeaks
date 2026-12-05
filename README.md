@@ -1,4 +1,4 @@
-# Galgotias University — FULL SECURITY ASSESSMENT REPORT
+# Galgotias University — FULL SECURITY ASSESSMENT REPORTs
 
 **Assessment type:** Authorised, read-only external reconnaissance and configuration review
 **Scope:** `*.galgotiasuniversity.edu.in`, `galgotiasuniversity.org`, `*.galgotiasonline.edu.in`, `*.galgotiasonline.com`, `galgotiasonline.edu.in`, `thegalgotiahotels.com`, and GU-branded vendor hosts under `*.icloudems.com`
